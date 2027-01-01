@@ -1,0 +1,11 @@
+! ----- names for bodies -----
+$ Body_2 = 1
+$ Body_1 = 2
+! ----- names for boundaries -----
+$ BC_1 = 1
+$ BC_3 = 2
+$ BC_2 = 3
+$ BC_5 = 4
+$ BC_6 = 5
+$ BladeTop = 6
+$ BC_7 = 7

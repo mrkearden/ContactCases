@@ -1,0 +1,12 @@
+! ----- names for bodies -----
+$ PSOLID_2 = 1
+$ PSOLID_1 = 2
+! ----- names for boundaries -----
+$ bnry4 = 1
+$ pinsymz = 2
+$ master = 3
+$ PinSymy = 4
+$ bladesymz = 5
+$ bladesymy = 6
+$ slave = 7
+$ fixed = 8

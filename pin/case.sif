@@ -1,0 +1,103 @@
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "2d"
+  Include Path ""
+  Results Directory "res2d"
+End
+
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian 3D
+  Coordinate Mapping(3) = 1 2 3
+  Simulation Type = Scanning
+  Timestep Sizes(1) = 0.25
+  Timestep Intervals(1) = 4
+  Output Intervals(1) = 1
+  Steady State Max Iterations = 1
+  Solver Input File = case.sif
+  Post File = refined.vtu
+End
+
+! Body 1 = pin
+Body 1
+  Target Bodies(1) = 1
+  Equation = 1
+  Material = 1
+  Body Force = 1
+End
+
+! Body 2 = blade
+Body 2
+  Target Bodies(1) = 2
+  Equation = 1
+  Material = 2
+  Body Force = 1
+End
+
+Equation 1
+  Active Solvers(1) = 1
+End
+
+Solver 1
+  Equation = Elasticity
+  Procedure = "ShellContactSolver" "ShellSolver"
+  Exec Solver = Always
+  Large Deflection = Logical True
+  Displace Mesh = Logical True
+calculate stresses = true
+  Nonlinear System Convergence Tolerance = 1.0e-5
+  Nonlinear System Max Iterations = 50
+  Steady State Convergence Tolerance = 1.0e-5
+
+  Linear System Solver = Direct
+  Linear System Direct Method = Mumps
+
+  ! Line segment contact
+  Number of Contact Pairs = Integer 1
+  Slave Boundary 1 = Integer 3
+  Master Boundary 1 = Integer 6
+  Penalty Stiffness 1 = Real 1.0e6
+  Friction Coefficient 1 = Real 0.1
+  Tangential Penalty Stiffness 1 = Real 1.0e5
+End
+
+Material 1
+  Youngs Modulus = 210000
+  Poisson Ratio = 0.3
+  Density = 0.0
+  Thickness = 20.0
+  Shear Correction Factor = Real 0.8333333
+End
+
+Material 2
+  Youngs Modulus = 70000
+  Poisson Ratio = 0.3
+  Density = 0.0
+  Thickness = 10.0
+  Shear Correction Factor = Real 0.8333333
+End
+
+! Keeps the flat model in plane (plane stress)
+Body Force 1
+  U 3 = Real 0
+  DNU 1 = Real 0
+  DNU 2 = Real 0
+  DNU 3 = Real 0
+End
+
+Boundary Condition 1
+  Target Boundaries(1) = 4
+  U 1 = Real 0
+  U 2 = Real 0
+End
+
+Boundary Condition 2
+  Target Boundaries(2) = 2 5
+  U 2 = Real 0
+End
+
+Boundary Condition 3
+  Target Nodes(1) = 1
+  U 1 Load = Variable Time
+    Real MATC "100000.0 * tx"
+End

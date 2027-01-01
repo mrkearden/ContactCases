@@ -1,0 +1,155 @@
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "pin3"
+  Include Path ""
+  Results Directory "res"
+End
+
+
+! --- Simulation ---
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian 3D
+  Coordinate Mapping(3) = 1 2 3
+  Simulation Type = scanning
+  Steady State Max Iterations = 1
+Timestepping Method = Bossak
+  ! Abaqus/Standard default dynamic damping (alpha = -0.05) is similar to Bossak -0.05.
+  ! Use 0.0 for undamped average-acceleration Newmark.
+  Bossak Alpha = -0.075
+  Timestep Sizes(1) = .25
+  Timestep Intervals(1) = 4
+  Output Intervals(1) = 1 
+  Solver Input File = case.sif
+  Post File = case.vtu
+  
+  Partition Mesh = Logical False
+  Partitioning Method = String "Zoltan"
+  
+End
+
+! --- Equation (élasticité) ---
+Equation 1
+  Active Solvers(2) = 1 2
+End
+
+Solver 1
+!element = "p:2"
+    Equation = Elasticity
+     Procedure = "ContactSolver3D" "ElasticSolver"
+     Variable = -dofs 3 Displacement
+     Exec Solver = Always
+     Stabilize = True
+     Bubbles = False
+     Lumped Mass Matrix = False
+     Optimize Bandwidth = True
+     Steady State Convergence Tolerance = 1.0e-5
+     Nonlinear System Convergence Tolerance = 1.0e-5
+     Nonlinear System Max Iterations = 50
+     Nonlinear System Newton After Iterations = 3
+     Nonlinear System Newton After Tolerance = 1.0e-3
+     Nonlinear System Relaxation Factor = .5
+     Linear System Solver = Direct !Iterative
+     Linear System Iterative Method = BiCGStab
+     Linear System Direct Method = Mumps
+     Linear System Max Iterations = 500
+     Linear System Convergence Tolerance = 1.0e-7
+     BiCGstabl polynomial degree = 2
+     Linear System Preconditioning = ILU0
+     Linear System ILUT Tolerance = 1.0e-3
+     Linear System Abort Not Converged = False
+     Linear System Residual Output = 10
+     Linear System Precondition Recompute = 1
+     Displace Mesh = Logical True
+     Calculate Stresses = True 
+     Calculate Strains = True
+     Calculate Loads = True
+     Calculate Principal = True
+
+  Number of Contact Pairs = Integer 1
+  Slave Boundary 1 = Integer 6
+  Master Boundary 1 = Integer 7
+  Penalty Stiffness 1 = Real 1.E5
+!  Minimum Active Set = Integer 1
+  Flip Master Normal 1 = Logical False
+  Friction Coefficient 1 = Real 0.1
+  Tangential Penalty Stiffness 1 = Real 1.0E4  ! optional, defaults to the normal penalty stiffness
+
+End
+Solver 2
+Exec Solver = After Timestep
+Equation = SaveScalars
+Procedure = "SaveData" "SaveScalars"
+Filename = "linforces.dat"
+ Variable 1 = time
+ Variable 2 = Displacement Loads 1
+ Operator 2 = boundary sum
+ Variable 3 = Displacement 1
+ Operator 3 = max
+ Variable 4 = stress_xx
+ operator 4 = boundary mean
+End
+
+! --- Matériaux ---
+Material 1  ! pin
+  Youngs Modulus = 210000
+  Poisson Ratio  = 0.3
+  Density        = 0.0
+    Rayleigh Damping= Logical True
+  Rayleigh Damping Alpha = Real 12.5
+  Rayleigh Damping Beta = Real 6.E-6
+End
+
+
+Material 2  ! blade
+  Youngs Modulus = 70000
+  Poisson Ratio  = 0.3
+  Density        = 0.0
+    Rayleigh Damping= Logical True
+  Rayleigh Damping Alpha = Real 12.5
+  Rayleigh Damping Beta = Real 6.E-6
+End
+
+
+! --- Corpos (bodies) ---
+Body 1
+  Equation = 1
+  Material = 1
+  Target Bodies(1) = 2
+End
+
+
+Body 2
+  Equation = 1
+  Material = 2
+  Target Bodies(1) = 1
+End
+
+Boundary Condition 1
+  Target Boundaries(1) = 5
+  Displacement 1 = 0
+  Displacement 2 = 0
+  Displacement 3 = 0
+  Save Scalars = Logical True
+End
+
+Boundary Condition 2
+Target Boundaries(1) = 2 
+Displacement 3 = 0
+End
+
+Boundary Condition 3
+Target Boundaries(2) = 4 8
+Displacement 2 = 0
+End
+
+Boundary Condition 4
+Target Boundaries(1) = 1
+Displacement 3 = 0
+End
+
+Boundary Condition 5
+Target Nodes(1) = 6206
+Displacement 1 Load = variable Time; Real MATC "50000.0 * tx"
+End
+

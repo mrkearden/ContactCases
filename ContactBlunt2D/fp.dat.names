@@ -1,0 +1,25 @@
+Metadata for SaveLine file: fp.dat
+Elmer version: 26.2
+Elmer revision: b3da8b8f7
+Elmer compilation date: 2026-12-18
+Solver input file: case.sif
+File started at: 2026/12/20 07:28:13
+Number of data nodes for each step
+  bc nodes: 0
+  polyline nodes: 0
+  circle nodes: 0
+  isocurve nodes: 0
+Data on different columns
+  1: Call count
+  2: Boundary condition
+  3: Node index
+  4: coordinate 1
+  5: coordinate 2
+  6: coordinate 3
+  7: displacement 1
+  8: displacement 2
+  9: stress_xx
+ 10: stress_yy
+ 11: stress_zz
+ 12: stress_xy
+ 13: vonmises

@@ -1,0 +1,12 @@
+! ----- names for bodies -----
+$ blade = 1
+$ pin = 2
+! ----- names for boundaries -----
+$ pinSymZ = 1
+$ BladeZsym = 2
+$ fix = 3
+$ load = 4
+$ bladesymy = 5
+$ blade_pin_interface_master = 6
+$ pin_blade_interface_slave = 7
+$ pinsymY = 8

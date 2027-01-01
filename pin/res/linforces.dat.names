@@ -1,0 +1,12 @@
+Metadata for SaveScalars file: res/linforces.dat
+Elmer version: 26.2
+Elmer revision: 2c7392ff5
+Elmer compilation date: 2026-12-23
+Solver input file: case.sif
+File started at: 2026/12/29 07:22:08
+ 
+Variables in columns of matrix: 
+   1: value: time scalar variable
+   2: boundary sum: displacement loads 1 over bc save scalars
+   3: max: displacement 1
+   4: boundary mean: stress_xx over bc save scalars

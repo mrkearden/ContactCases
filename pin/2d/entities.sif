@@ -1,0 +1,34 @@
+!------ Skeleton for body section -----
+Body 1
+  Name = pinSymZ
+End
+
+Body 2
+  Name = BladeZsym
+End
+
+!------ Skeleton for boundary section -----
+Boundary Condition 1
+  Name = bnry2
+End
+
+Boundary Condition 2
+  Name = symy
+End
+
+Boundary Condition 3
+  Name = int1
+End
+
+Boundary Condition 4
+  Name = fixed
+End
+
+Boundary Condition 5
+  Name = base_symy
+End
+
+Boundary Condition 6
+  Name = int2
+End
+

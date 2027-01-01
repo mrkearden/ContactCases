@@ -1,0 +1,6 @@
+! ----- names for bodies -----
+$ Group_1 = 1
+! ----- names for boundaries -----
+$ master = 1
+$ Group_2 = 2
+$ bnry4 = 3

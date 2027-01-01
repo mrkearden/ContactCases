@@ -1,0 +1,143 @@
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "2d"
+  Include Path ""
+  Results Directory "res2d"
+End
+
+
+! --- Simulation ---
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian 3D
+  Coordinate Mapping(3) = 1 2 3
+  Simulation Type = scanning
+  Steady State Max Iterations = 1
+Timestepping Method = Bossak
+  ! Abaqus/Standard default dynamic damping (alpha = -0.05) is similar to Bossak -0.05.
+  ! Use 0.0 for undamped average-acceleration Newmark.
+  Bossak Alpha = -0.075
+  Timestep Sizes(1) = .25
+  Timestep Intervals(1) = 4
+  Output Intervals(1) = 1 
+  Solver Input File = case.sif
+  Post File = refined.vtu
+  
+  Partition Mesh = Logical False
+  Partitioning Method = String "Zoltan"
+  
+End
+
+! --- Equation (élasticité) ---
+Equation 1
+  Active Solvers(1) = 1  
+End
+
+Solver 1
+!element = "p:2"
+    Equation = Elasticity
+     Procedure = "ShellContactSolver" "ShellSolver"
+     Large Deflection = Logical True
+     Exec Solver = Always
+     Stabilize = True
+     Bubbles = False
+     Lumped Mass Matrix = False
+     Optimize Bandwidth = True
+     Steady State Convergence Tolerance = 1.0e-5
+     Nonlinear System Convergence Tolerance = 1.0e-5
+     Nonlinear System Max Iterations = 50
+     Nonlinear System Newton After Iterations = 3
+     Nonlinear System Newton After Tolerance = 1.0e-3
+     Linear System Solver = Direct !Iterative
+     Linear System Iterative Method = BiCGStab
+     Linear System Direct Method = Mumps
+     Linear System Max Iterations = 500
+     Linear System Convergence Tolerance = 1.0e-7
+     BiCGstabl polynomial degree = 2
+     Linear System Preconditioning = ILU0
+     Linear System ILUT Tolerance = 1.0e-3
+     Linear System Abort Not Converged = False
+     Linear System Residual Output = 10
+     Linear System Precondition Recompute = 1
+     Displace Mesh = Logical True
+     Calculate Stresses = True 
+     Calculate Strains = True
+     Calculate Loads = True
+     Calculate Principal = True
+
+  Number of Contact Pairs = Integer 1
+  Slave Boundary 1 = Integer 3
+  Master Boundary 1 = Integer 6
+  Penalty Stiffness 1 = Real 1.E5
+!  Minimum Active Set = Integer 1
+  Flip Master Normal 1 = Logical False
+  Friction Coefficient 1 = Real 0.1
+  Tangential Penalty Stiffness 1 = Real 1.0E4  ! optional, defaults to the normal penalty stiffness
+
+End
+
+! --- Matériaux ---
+Material 1  ! pin
+  Youngs Modulus = 210000
+  Poisson Ratio  = 0.3
+  Density        = 0.0
+    Rayleigh Damping= Logical True
+  Rayleigh Damping Alpha = Real 12.5
+  Rayleigh Damping Beta = Real 6.E-6
+    Thickness = 20.0
+  Shear Correction Factor = 0.8333333
+End
+
+
+Material 2  ! blade
+  Youngs Modulus = 700000
+  Poisson Ratio  = 0.3
+  Density        = 0.0
+    Rayleigh Damping= Logical True
+  Rayleigh Damping Alpha = Real 12.5
+  Rayleigh Damping Beta = Real 6.E-6
+    Thickness = 10.0
+  Shear Correction Factor = 0.8333333
+End
+
+
+! --- Corpos (bodies) ---
+Body 1
+  Equation = 1
+  Material = 1
+  Target Bodies(1) = 1
+  Body Force = 1
+End
+
+
+Body 2
+  Equation = 1
+  Material = 2
+  Target Bodies(1) = 2
+  Body Force = 1
+End
+
+! In-plane (plane stress) behaviour only
+Body Force 1
+  U 3 = Real 0
+  DNU 1 = Real 0
+  DNU 2 = Real 0
+  DNU 3 = Real 0
+End
+
+Boundary Condition 1
+  Target Boundaries(1) = 4
+  U 1 = Real 0
+  U 2 = Real 0
+End
+
+Boundary Condition 2
+Target Boundaries(2) =  2 5
+U 2 = Real 0
+End
+
+Boundary Condition 3
+Target Nodes(1) = 1
+U 1 Load = variable Time; Real MATC "50000.0 * tx"
+End
+

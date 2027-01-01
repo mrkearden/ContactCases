@@ -1,0 +1,10 @@
+! ----- names for bodies -----
+$ pinSymZ = 1
+$ BladeZsym = 2
+! ----- names for boundaries -----
+$ bnry2 = 1
+$ symy = 2
+$ int1 = 3
+$ fixed = 4
+$ base_symy = 5
+$ int2 = 6

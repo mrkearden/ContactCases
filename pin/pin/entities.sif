@@ -1,0 +1,38 @@
+!------ Skeleton for body section -----
+Body 1
+  Name = Body_2
+End
+
+Body 2
+  Name = Body_1
+End
+
+!------ Skeleton for boundary section -----
+Boundary Condition 1
+  Name = BC_1
+End
+
+Boundary Condition 2
+  Name = BC_3
+End
+
+Boundary Condition 3
+  Name = BC_2
+End
+
+Boundary Condition 4
+  Name = bnry7
+End
+
+Boundary Condition 5
+  Name = BC_5
+End
+
+Boundary Condition 6
+  Name = BC_6
+End
+
+Boundary Condition 7
+  Name = BladeTop
+End
+
